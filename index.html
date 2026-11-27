@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brick Habits</title>
+<meta name="description" content="One habit at a time. Build one habit for 21 days, then add the next.">
+<meta name="theme-color" content="#D3EAFF">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='10' width='50' height='50' rx='9' fill='%231F2340'/%3E%3Crect x='4' y='4' width='50' height='50' rx='9' fill='%236FE8B4' stroke='%231F2340' stroke-width='5'/%3E%3Cpath d='M16 30l9 9 17-19' fill='none' stroke='%231F2340' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='10' width='50' height='50' rx='9' fill='%231F2340'/%3E%3Crect x='4' y='4' width='50' height='50' rx='9' fill='%236FE8B4' stroke='%231F2340' stroke-width='5'/%3E%3Cpath d='M16 30l9 9 17-19' fill='none' stroke='%231F2340' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2340;--mu:#5C6085;--bg:#FAF8FF;--sf:#fff;--page:#D3EAFF;--pu:#A8A4FF;--pd:#7F7BF0;--ye:#F7D257;--mi:#6FE8B4;--co:#FF8F7A;--sh:4px 4px 0 var(--ink);color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font:17px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 11 Q11 1 22 11 T44 11' fill='none' stroke='%23B6D6F7' stroke-width='2.5'/%3E%3C/svg%3E");padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input{font:inherit;color:var(--ink)}:focus-visible{outline:3px solid var(--pd);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px clamp(16px,4vw,28px) 56px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(24px,5vw,44px)}
+.wm{font-weight:800;font-size:20px;letter-spacing:.07em;display:flex;align-items:center;gap:10px}
+.wm i{width:24px;height:24px;background:var(--mi);border:2.5px solid var(--ink);border-radius:6px 6px 6px 1px;box-shadow:2px 2px 0 var(--ink);display:inline-block}
+.btn{font-weight:800;color:var(--ink);background:var(--ye);border:2.5px solid var(--ink);border-radius:8px 8px 8px 2px;padding:10px 18px;box-shadow:var(--sh);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.mi{background:var(--mi)}.btn.pu{background:var(--pu)}.btn.big{font-size:20px;padding:14px 26px;letter-spacing:.02em}.btn:disabled{opacity:.5;cursor:not-allowed}
+.q{width:38px;height:38px;padding:0;font-size:20px;text-align:center;background:var(--sf)}
+.lk{background:none;border:0;padding:4px 0;font-size:14px;font-weight:600;color:var(--mu);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lk:hover{color:var(--ink)}
+@media (pointer:coarse){.lk{padding:10px 6px}}
+.hh .btn.q{min-width:0;width:48px;height:48px;padding:0;font-size:24px;line-height:1;flex:none;background:var(--sf);aspect-ratio:1/1;border-radius:8px 8px 8px 2px}
+.hh .btn.q:hover{background:var(--ye)}
+.acts{display:flex;gap:10px;align-items:center;margin-left:auto}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;background:var(--ac);border:2px solid var(--ink);border-radius:5px 5px 5px 1px;padding:0 8px;margin-bottom:6px}
+.date{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--mu);text-transform:uppercase;margin-bottom:10px}
+.msg{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.015em;margin-top:6px}
+.msg.win{display:inline-block;background:var(--mi);border:2.5px solid var(--ink);border-radius:10px 10px 10px 2px;box-shadow:var(--sh);padding:10px 16px;font-weight:800;margin-top:10px;animation:pop .4s}
+.c.w{margin-left:8px}
+.hb:hover{box-shadow:6px 6px 0 var(--ink)}
+h1,h2,h3,p{margin:0}
+/* progress */
+.day{font-size:clamp(40px,9vw,84px);font-weight:800;line-height:1;letter-spacing:-.045em}.day b{background:var(--ye);border:3px solid var(--ink);border-radius:8px 8px 8px 2px;box-shadow:5px 5px 0 var(--ink);padding:0 .14em;margin:0 .06em;display:inline-block;transform:rotate(-1.5deg)}
+.seg{display:grid;grid-template-columns:repeat(21,1fr);gap:3px;margin:22px 0 12px}
+.seg i{height:20px;background:var(--sf);border:2px solid rgba(31,35,64,.28);border-radius:3px 3px 3px 1px}
+.seg i.on{background:var(--pu);border-color:var(--ink)}.seg i.now{background:var(--ye);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.sm{font-size:14px;color:var(--mu);font-weight:600}
+/* habits */
+.list{display:grid;gap:22px;margin-top:clamp(26px,5vw,40px)}
+.hb{background:var(--sf);border:2.5px solid var(--ink);border-radius:10px 10px 10px 2px;box-shadow:var(--sh);padding:16px clamp(12px,3vw,20px) 14px;transition:background .25s}
+.hb.ok{background:#EAFBF3}
+.hh{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.hh>div{flex:1;min-width:150px}
+.hh h3{font-size:clamp(22px,3.4vw,28px);line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}.hh p{font-size:13px;color:var(--mu);font-weight:600}
+.hh .btn{min-width:130px}.hh .btn.mi{background:var(--mi)}
+.sc{overflow-x:auto;padding:12px 4px 8px;margin:0 -4px}
+.strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(21,minmax(28px,1fr));gap:4px;min-width:calc(21*32px + 16px)}
+.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;border-radius:6px 6px 6px 2px;border:2px solid rgba(31,35,64,.22);background:var(--sf);color:var(--mu);transition:transform .15s}
+.c:hover{transform:translateY(-2px)}
+.c.on{background:var(--ac);border-color:var(--ink);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.c.fut{background:transparent;border:2px dashed rgba(31,35,64,.3);color:rgba(31,35,64,.4)}
+.c.tdy{outline:3px solid var(--ink);outline-offset:2px;color:var(--ink)}.c.on.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.old{display:grid;gap:7px;margin-top:6px;border-top:2px dashed rgba(31,35,64,.2);padding-top:10px}
+.old div{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;font-size:12px;font-weight:700;color:var(--mu)}
+.mini{display:grid;grid-template-columns:repeat(21,1fr);gap:2px}.mini i{height:14px;border-radius:2px;border:1.5px solid rgba(31,35,64,.2);background:var(--sf)}.mini i.on{background:var(--ac);border-color:var(--ink)}
+.hb.q2{background:transparent;border-style:dashed;box-shadow:none;color:var(--mu)}.hb.q2 h3{color:var(--ink)}
+.foot{margin-top:34px;font-size:13px;color:var(--mu);text-align:center}
+/* intro */
+.intro h1{font-size:clamp(46px,10vw,104px);line-height:.95;letter-spacing:-.045em;font-weight:800}
+.hl{display:inline-block;background:var(--ye);border:3px solid var(--ink);border-radius:10px 10px 10px 3px;box-shadow:6px 6px 0 var(--ink);padding:0 .14em;transform:rotate(-1.2deg);margin-top:.1em}
+.steps{list-style:none;margin:clamp(28px,5vw,48px) 0;padding:0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:var(--sf);border:2.5px solid var(--ink);border-radius:10px 10px 10px 2px;box-shadow:var(--sh);padding:14px 16px}
+.n{width:44px;height:44px;border:2.5px solid var(--ink);border-radius:8px 8px 8px 2px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;box-shadow:2px 2px 0 var(--ink)}
+.steps li:nth-child(1) .n{background:var(--pu)}.steps li:nth-child(2) .n{background:var(--mi)}.steps li:nth-child(3) .n{background:var(--co)}.steps li:nth-child(4) .n{background:var(--ye)}
+.steps h3{font-size:22px;letter-spacing:-.02em}.steps p{color:var(--mu);font-size:15px;margin-top:2px}
+.new h2{font-size:clamp(36px,8vw,64px);line-height:1;letter-spacing:-.04em;font-weight:800;margin-bottom:22px}
+.in{display:flex;gap:12px;flex-wrap:wrap}.in input{flex:1;min-width:220px;font-size:20px;font-weight:600;background:var(--bg);border:2.5px solid var(--ink);border-radius:8px 8px 8px 2px;padding:12px 14px;box-shadow:inset 2px 2px 0 rgba(31,35,64,.12)}
+/* dialogs */
+dialog{border:0;background:none;padding:16px;max-width:100%;color:var(--ink)}dialog::backdrop{background:rgba(31,35,64,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.dc{background:var(--sf);border:2.5px solid var(--ink);border-top:10px solid var(--pu);border-radius:10px 10px 10px 2px;box-shadow:var(--sh);padding:22px;width:min(560px,92vw);max-height:86vh;overflow:auto;display:grid;gap:14px}
+.dc h2{font-size:clamp(28px,6vw,40px);line-height:1;letter-spacing:-.035em;font-weight:800}.dc .steps{margin:4px 0}.dc .steps li{box-shadow:none;padding:10px 12px}
+.gt{display:grid;grid-template-columns:repeat(21,1fr);gap:3px}.gt i{height:14px;border-radius:3px;border:2px solid var(--ink);background:var(--sf);animation:fl .3s forwards;animation-delay:calc(var(--k)*45ms)}
+@keyframes fl{to{background:var(--mi)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--sf);border:2.5px solid var(--ink);border-radius:8px 8px 8px 2px;box-shadow:var(--sh);padding:9px 14px;font-weight:700;z-index:60;display:none;max-width:92vw}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style></head>
+<body>
+<div class="wrap" id="app"></div>
+<dialog id="help"></dialog>
+<dialog id="gate"></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='brickhabits:v1',COL=['--pu','--mi','--co','--ye'];
+/* ---------- calendar dates (local, DST-safe) ---------- */
+const pad=n=>String(n).padStart(2,'0'),now=()=>new Date();
+const today=()=>{const d=now();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const num=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const diff=(a,b)=>Math.round(num(b)-num(a));
+const add=(s,n)=>{const[y,m,d]=s.split('-').map(Number),x=new Date(Date.UTC(y,m-1,d+n));return x.getUTCFullYear()+'-'+pad(x.getUTCMonth()+1)+'-'+pad(x.getUTCDate())};
+const valid=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&add(s,0)===s;
+const nice=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+/* ---------- storage ---------- */
+const fresh=()=>({v:1,onboarded:false,habits:[],done:{}});
+function load(){let raw=null;try{raw=localStorage.getItem(KEY);if(!raw)return fresh();const r=JSON.parse(raw);if(!r||r.v!==1||!Array.isArray(r.habits))throw 0;
+  const seen=new Set(),t=today(),habits=r.habits.filter(h=>h&&typeof h.id==='string'&&!seen.has(h.id)&&seen.add(h.id)&&typeof h.name==='string'&&h.name.trim()&&valid(h.start)).map(h=>({id:h.id,name:h.name.trim().slice(0,60),start:h.start})).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+  const done={};habits.forEach(h=>{const a=r.done&&Array.isArray(r.done[h.id])?r.done[h.id]:[];done[h.id]=[...new Set(a.filter(d=>valid(d)&&d>=h.start&&d<=t))].sort()});
+  return{v:1,onboarded:!!r.onboarded||habits.length>0,habits,done}}
+  catch(e){if(raw){try{localStorage.setItem(KEY+':corrupt',raw)}catch(_){}}return fresh()}}
+let S=load(),pop=null,lastDay=today();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Couldn’t save. Storage is unavailable in this browser.');return false}}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',3200)}
+/* ---------- derived state ---------- */
+const has=(h,d)=>(S.done[h.id]||[]).includes(d);
+function state(){const t=today(),started=S.habits.filter(h=>h.start<=t),queued=S.habits.filter(h=>h.start>t),cur=started[started.length-1]||null;
+  if(!cur)return{t,started,queued,cur,d:0,pending:false};
+  const d=diff(cur.start,t)+1,allDone=started.every(h=>has(h,t)),end=add(cur.start,20),doneEnd=started.filter(h=>h.start<=end).every(h=>has(h,end));
+  return{t,started,queued,cur,d,allDone,doneEnd,pending:!queued.length&&(d>=22||(d===21&&allDone))}}
+function fullDays(s){let n=0;const end=add(s.cur.start,20)<s.t?add(s.cur.start,20):s.t;for(let d=s.cur.start;d<=end;d=add(d,1)){const a=S.habits.filter(h=>h.start<=d);if(a.length&&a.every(h=>has(h,d)))n++}return n}
+/* ---------- actions ---------- */
+function addHabit(name){name=name.trim().slice(0,60);if(!name)return false;const s=state(),t=today();
+  if(S.habits.length){if(!s.pending)return false;const nx=add(s.cur.start,21);S.habits.push({id:uid(),name,start:nx>t?nx:t})}
+  else S.habits.push({id:uid(),name,start:t});
+  S.onboarded=true;const h=S.habits[S.habits.length-1];S.done[h.id]=[];save();return h}
+const BRK=['Brick laid.','Nice. Another day stacked.','Showing up is the whole game.','Done. The wall grows.'];
+function toggle(id){const s=state(),h=S.habits.find(x=>x.id===id);if(!h||h.start>s.t||s.pending)return;
+  const a=S.done[id]||(S.done[id]=[]),i=a.indexOf(s.t);if(i>=0)a.splice(i,1);else{a.push(s.t);a.sort();pop=id;toast(BRK[(Math.random()*BRK.length)|0])}save();render();const nb=document.querySelector('[data-t="'+id+'"]');nb&&nb.focus()}
+/* ---------- views ---------- */
+const rules=(full)=>`<ol class="steps">
+ <li><span class="n">1</span><div><h3>Start with one habit.</h3><p>Pick one small habit you really want. ${full?'Read for 20 minutes. Exercise. Solve 5 DSA problems. Study for 2 hours. Drink enough water.':''}</p></div></li>
+ <li><span class="n">2</span><div><h3>Do it for 21 days.</h3><p>Show up every day. Consistency, not perfection. A missed day stays empty and nothing resets.</p></div></li>
+ <li><span class="n">3</span><div><h3>Add another habit.</h3><p>After 21 days, add one more. Your first habit keeps going, so now you have two daily habits.</p></div></li>
+ <li><span class="n">4</span><div><h3>Keep building.</h3><p>Every 21 days, one more. Over time they become part of your day.</p></div></li></ol>`;
+const head=`<header class="top"><div class="wm"><i></i>BRICK HABITS</div><button class="btn q" id="hq" aria-label="How Brick Habits works" title="How it works">?</button></header>`;
+function intro(){return`<div class="intro"><header class="top"><div class="wm"><i></i>BRICK HABITS</div></header>
+ <h1>One habit.<br>21 days.<br><span class="hl">Then one more.</span></h1>${rules(true)}
+ <button class="btn big" id="go">LET’S BUILD.</button><p class="foot" style="text-align:left">Your progress is saved in this browser only.</p></div>`}
+function create(){return`<div class="new"><header class="top"><div class="wm"><i></i>BRICK HABITS</div></header>
+ <h2>What’s the one habit?</h2><div class="in" id="f1"><input id="hn" maxlength="60" placeholder="e.g. Read for 20 minutes" aria-label="Habit name" autocomplete="off"><button class="btn big" id="s1" type="button">START DAY 1</button></div></div>`}
+function heat(h,i){const t=today(),n=diff(h.start,t),b=Math.floor(n/21),set=new Set(S.done[h.id]||[]);let c='';
+  for(let k=0;k<21;k++){const d=add(h.start,b*21+k),st=d>t?'fut':set.has(d)?'on':'off';c+=`<li class="c ${st}${d===t?' tdy':''}${k&&k%7===0?' w':''}${pop===h.id&&d===t&&st==='on'?' pop':''}" title="Day ${k+1} · ${nice(d)} · ${st==='on'?'Done':st==='fut'?'Upcoming':d===t?'Not done yet':'Missed'}" aria-label="Day ${k+1}, ${nice(d)}, ${st==='on'?'done':st==='fut'?'upcoming':'not done'}">${k+1}</li>`}
+  let old='';for(let j=b-1;j>=0;j--){let m='',cnt=0;for(let k=0;k<21;k++){const on=set.has(add(h.start,j*21+k));cnt+=on;m+=`<i class="${on?'on':''}" title="${nice(add(h.start,j*21+k))}"></i>`}old+=`<div><span>Block ${j+1}</span><span class="mini">${m}</span><span>${cnt}/21</span></div>`}
+  return{dayIn:n%21+1,block:b+1,strip:`<div class="sc" tabindex="0" aria-label="21-day heatmap, block ${b+1}"><ol class="strip">${c}</ol></div>`,old:old?`<div class="old">${old}</div>`:''}}
+function home(s){const t=s.t;let cards='';
+  S.habits.forEach((h,i)=>{const ac=`style="--ac:var(${COL[i%4]})"`;
+    if(h.start>t){cards+=`<article class="hb q2" ${ac}><h3>${esc(h.name)}</h3><p class="sm">Starts ${diff(t,h.start)===1?'tomorrow':nice(h.start)}. Day 1 of 21.</p></article>`;return}
+    const H=heat(h,i),ok=has(h,t),tot=0;
+    cards+=`<article class="hb${ok?' ok':''}" ${ac}><div class="hh"><div><span class="tag">HABIT ${i+1}</span><h3>${esc(h.name)}</h3><p>Day ${H.dayIn} of 21</p></div>
+      <span class="acts">${ok?`<button class="btn q" data-u="${h.id}" aria-label="Undo" title="Undo">↶</button><button class="btn mi" data-t="${h.id}" aria-pressed="true" title="Done today">✓ Done</button>`:`<button class="btn" data-t="${h.id}" aria-pressed="false">Mark done</button>`}</span></div>${H.strip}${H.old}</article>`});
+  const d=Math.min(s.d,21),segs=Array.from({length:21},(_,k)=>`<i class="${k+1<d?'on':k+1===d?'now':''}"></i>`).join('');
+  const dateTxt=now().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'}),live=S.habits.filter(h=>h.start<=t),all=live.length&&live.every(h=>has(h,t));
+  const M=d<=1?'Day one. The first brick is the hardest.':d<=7?'Keep stacking. One brick a day.':d<=14?'Momentum is building. Keep showing up.':d<=20?'Almost there. Don’t break the wall now.':'Last day of this cycle. Finish strong.';
+  const msg=all?'<p class="msg win">All done today. Brick laid. See you tomorrow. 🧱</p>':`<p class="msg">${M}</p>`;
+  return`${head}<p class="date">${dateTxt}</p><h1 class="day">DAY <b>${d}</b> OF 21</h1><div class="seg" role="progressbar" aria-valuemin="0" aria-valuemax="21" aria-valuenow="${d}" aria-label="Day ${d} of 21">${segs}</div>${msg}  <div class="list">${cards}</div><p class="foot">Saved in this browser only. Not synced across devices.</p>`}
+function render(){const app=$('#app');lastDay=today();
+  if(!S.onboarded){app.innerHTML=intro();closeGate();return}
+  if(!S.habits.length){app.innerHTML=create();closeGate();const hn=$('#hn');hn&&hn.focus();return}
+  const s=state();app.innerHTML=home(s);pop=null;document.title='Brick Habits · '+s.started.filter(h=>has(h,s.t)).length+'/'+s.started.length+' today';gate(s)}
+function closeGate(){const g=$('#gate');if(g.open)g.close()}
+function gate(s){const g=$('#gate');if(!s.pending){closeGate();return}
+  const n=s.started.length,title=s.doneEnd?`21 DAYS.<br>${n===1?'ONE HABIT':'HABIT '+n} BUILT.`:'THE 21 DAYS<br>ARE UP.';
+  g.innerHTML=`<div class="dc" role="document"><div class="gt" aria-hidden="true">${Array.from({length:21},(_,k)=>`<i style="--k:${k}"></i>`).join('')}</div><h2>${title}</h2>
+   <p>Now, what is next?<br><b>Introduce your next habit.</b> Your ${n===1?'first habit keeps':'earlier habits keep'} going.</p>
+   <div class="in" id="f2"><input id="gn" maxlength="60" placeholder="Your next habit" aria-label="Next habit name" autocomplete="off"><button class="btn mi big" id="s2" type="button">ADD NEXT HABIT</button></div>
+   ${s.d===21&&s.allDone?'<button class="lk" id="gu" type="button" style="justify-self:start">I tapped by mistake. Undo</button>':''}</div>`;
+  if(!g.open){g.showModal();const i=$('#gn');i&&i.focus()}}
+/* ---------- events ---------- */
+$('#gate').addEventListener('cancel',e=>e.preventDefault());
+$('#help').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-x]'))$('#help').close()});
+function openHelp(){const h=$('#help');h.innerHTML=`<div class="dc"><h2>How Brick Habits works</h2>${rules(false)}<p class="sm">Dates are real calendar days. The 21 days don’t wait for you and a missed day never resets anything. Your progress is saved in this browser only and is not synced across devices.</p><button class="btn pu" data-x type="button" style="justify-self:start">Got it</button></div>`;if(!h.open)h.showModal()}
+function doF1(){const i=$('#hn');if(addHabit(i?i.value:'')){render();toast('Day 1 starts today.')}else toast('Type a habit name.')}
+function doF2(){const i=$('#gn'),h=addHabit(i?i.value:'');if(h){render();toast(h.start>today()?'Added. Day 1 starts tomorrow.':'Added. Day 1 starts today.')}else toast('Type a habit name.')}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='hn'){e.preventDefault();doF1()}else if(e.target.id==='gn'){e.preventDefault();doF2()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='go'){S.onboarded=true;save();render()}
+  else if(b.id==='hq')openHelp();
+  else if(b.id==='s1')doF1();
+  else if(b.id==='s2')doF2();
+  else if(b.dataset.t)toggle(b.dataset.t);
+  else if(b.dataset.u)toggle(b.dataset.u);
+  else if(b.id==='gu'){const s=state();if(s.cur&&has(s.cur,s.t)){const a=S.done[s.cur.id];a.splice(a.indexOf(s.t),1);save();closeGate();render()}}});
+const tick=()=>{if(today()!==lastDay)render()};setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+render();
+</script>
+</body></html>
