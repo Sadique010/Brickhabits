@@ -1,0 +1,16 @@
+{
+  "name": "Brick Habits",
+  "short_name": "Brick Habits",
+  "description": "One habit at a time. Build one habit for 21 days, then add the next.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#D3EAFF",
+  "theme_color": "#D3EAFF",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
